@@ -8,55 +8,53 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
-    // Database Info
-    private static final String DB_NAME = "UserDB";
-    private static final int DB_VERSION = 1;
-
-    // Table and Columns
-    private static final String TABLE_USERS = "users";
-    private static final String COL_ID = "id";
-    private static final String COL_USERNAME = "username";
-    private static final String COL_PASSWORD = "password";
+    public static final String DBNAME = "Login.db";
 
     public DatabaseHelper(Context context) {
-        super(context, DB_NAME, null, DB_VERSION);
+        super(context, DBNAME, null, 1);
     }
 
     @Override
-    public void onCreate(SQLiteDatabase db) {
-        String createTable = "CREATE TABLE " + TABLE_USERS + " (" +
-                COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                COL_USERNAME + " TEXT UNIQUE, " +
-                COL_PASSWORD + " TEXT)";
-        db.execSQL(createTable);
+    public void onCreate(SQLiteDatabase DB) {
+        // Create users table
+        DB.execSQL("CREATE TABLE users(" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "username TEXT UNIQUE, " +
+                "password TEXT)");
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
-        onCreate(db);
+    public void onUpgrade(SQLiteDatabase DB, int oldVersion, int newVersion) {
+        DB.execSQL("DROP TABLE IF EXISTS users");
+        onCreate(DB);
     }
 
-    // Add new user (Signup)
-    public boolean insertUser(String username, String password) {
-        SQLiteDatabase db = this.getWritableDatabase();
-
+    // Insert new user
+    public Boolean insertData(String username, String password) {
+        SQLiteDatabase DB = this.getWritableDatabase();
         ContentValues values = new ContentValues();
-        values.put(COL_USERNAME, username);
-        values.put(COL_PASSWORD, password);
+        values.put("username", username);
+        values.put("password", password);
 
-        long result = db.insert(TABLE_USERS, null, values);
-        return result != -1; // returns true if successful
+        long result = DB.insert("users", null, values);
+        return result != -1;
     }
 
     // Check if username already exists
-    public boolean checkUsernameExists(String username) {
-        SQLiteDatabase db = this.getReadableDatabase();
-        String query = "SELECT * FROM " + TABLE_USERS + " WHERE " + COL_USERNAME + " = ?";
-        Cursor cursor = db.rawQuery(query, new String[]{username});
-
+    public Boolean checkusername(String username) {
+        SQLiteDatabase DB = this.getReadableDatabase();
+        Cursor cursor = DB.rawQuery("SELECT * FROM users WHERE username = ?", new String[]{username});
         boolean exists = cursor.getCount() > 0;
         cursor.close();
         return exists;
+    }
+
+    // Check if username and password match
+    public Boolean checkusernamepassword(String username, String password) {
+        SQLiteDatabase DB = this.getReadableDatabase();
+        Cursor cursor = DB.rawQuery("SELECT * FROM users WHERE username = ? AND password = ?", new String[]{username, password});
+        boolean valid = cursor.getCount() > 0;
+        cursor.close();
+        return valid;
     }
 }

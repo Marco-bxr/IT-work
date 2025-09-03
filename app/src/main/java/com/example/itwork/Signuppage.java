@@ -1,81 +1,73 @@
 package com.example.itwork;
 
-import android.content.ContentValues;
 import android.content.Intent;
-import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class Signuppage extends AppCompatActivity {
 
-    EditText editName, editUsername, editPassword, editConfirmPassword;
-    Button btnSignup;
-    DatabaseHelper dbHelper;
+    EditText name, username, password, confirmPassword;
+    Button signupBtn, loginRedirectBtn;
+    DatabaseHelper DB;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_signuppage);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        // Initialize
+        name = findViewById(R.id.editName);
+        username = findViewById(R.id.editEmail);
+        password = findViewById(R.id.edit_text_id);
+        confirmPassword = findViewById(R.id.open_search_view_edit_text);
+        signupBtn = findViewById(R.id.button);
+        loginRedirectBtn = findViewById(R.id.button2);
+        DB = new DatabaseHelper(this);
 
-        // Bind UI
-        editName = findViewById(R.id.editName);
-        editUsername = findViewById(R.id.editEmail); // Username field in your XML
-        editPassword = findViewById(R.id.edit_text_id); // Password field in XML
-        editConfirmPassword = findViewById(R.id.open_search_view_edit_text); // Confirm Password
-        btnSignup = findViewById(R.id.button); // "LOG IN" button in XML (should rename to Sign Up)
+        // Signup Button
+        signupBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String user = username.getText().toString().trim();
+                String pass = password.getText().toString().trim();
+                String repass = confirmPassword.getText().toString().trim();
 
-
-        dbHelper = new DatabaseHelper(this);
-
-        btnSignup.setOnClickListener(v -> {
-            String name = editName.getText().toString().trim();
-            String username = editUsername.getText().toString().trim();
-            String password = editPassword.getText().toString().trim();
-            String confirmPassword = editConfirmPassword.getText().toString().trim();
-
-            if (name.isEmpty() || username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            if (!password.equals(confirmPassword)) {
-                Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            SQLiteDatabase db = dbHelper.getWritableDatabase();
-            ContentValues values = new ContentValues();
-            values.put("name", name);
-            values.put("username", username);
-            values.put("password", password);
-
-            long result = db.insert("users", null, values);
-            if (result != -1) {
-                Toast.makeText(this, "Sign Up Successful!", Toast.LENGTH_SHORT).show();
-                finish(); // Close signup page
-            } else {
-                Toast.makeText(this, "Error saving user", Toast.LENGTH_SHORT).show();
+                if (TextUtils.isEmpty(user) || TextUtils.isEmpty(pass) || TextUtils.isEmpty(repass)) {
+                    Toast.makeText(Signuppage.this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+                } else {
+                    if (pass.equals(repass)) {
+                        Boolean checkUser = DB.checkusername(user);
+                        if (!checkUser) {
+                            Boolean insert = DB.insertData(user, pass);
+                            if (insert) {
+                                Toast.makeText(Signuppage.this, "Registered Successfully", Toast.LENGTH_SHORT).show();
+                                Intent intent = new Intent(getApplicationContext(), Loginpage.class);
+                                startActivity(intent);
+                                finish();
+                            } else {
+                                Toast.makeText(Signuppage.this, "Registration Failed", Toast.LENGTH_SHORT).show();
+                            }
+                        } else {
+                            Toast.makeText(Signuppage.this, "User already exists! Please login", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        Toast.makeText(Signuppage.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
+                    }
+                }
             }
         });
 
-        btnSignup.setOnClickListener(v -> {
-            Intent intent = new Intent(Signuppage.this, Loginpage.class);
+        // Redirect to Login
+        loginRedirectBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(getApplicationContext(), Loginpage.class);
             startActivity(intent);
+            finish();
         });
     }
 }
