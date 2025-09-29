@@ -43,12 +43,13 @@
         android:layout_height="0dp"
         android:background="#f3c091"
         android:fillViewport="true"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/linearLayout"
+        app:layout_constraintBottom_toTopOf="@+id/bottomCartBar"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/linearLayout">
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
+
+    <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -181,6 +182,52 @@
                     android:text="$10"
                     android:textColor="#2c1810"
                     android:textStyle="bold" />
+
+                <!-- Quantity controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="5dp">
+
+                    <!-- Minus button -->
+
+                        <Button
+                            android:id="@+id/btnMinus1"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/m"
+                            android:padding="10dp"
+                            android:scaleType="centerInside"
+                            android:contentDescription="Decrease quantity"
+                            android:backgroundTint="@null" />
+
+                    <TextView
+                        android:id="@+id/tvQuantity1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+
+                    <!-- Plus button -->
+
+                        <Button
+                            android:id="@+id/btnPlus1"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/p"
+                            android:padding="10dp"
+                            android:scaleType="centerInside"
+                            android:contentDescription="Increase quantity"
+                            android:backgroundTint="@null" />
+
+                </LinearLayout>
+
+
             </LinearLayout>
 
             <!-- Top-right -->
@@ -225,6 +272,41 @@
                     android:text="$10"
                     android:textColor="#2c1810"
                     android:textStyle="bold" />
+
+                <!-- Quantity controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="5dp">
+
+                    <Button
+                        android:id="@+id/btnMinusA"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="-"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvQuantityA"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/btnPlusA"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="+" />
+                </LinearLayout>
+
             </LinearLayout>
 
             <!-- Bottom-left (moved BEFORE bottom-right so the bottom-most view is last) -->
@@ -269,6 +351,41 @@
                     android:text="$14"
                     android:textColor="#2c1810"
                     android:textStyle="bold" />
+
+                <!-- Quantity controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="5dp">
+
+                    <Button
+                        android:id="@+id/btnMinusC"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="-"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvQuantityC"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/btnPlusC"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="+" />
+                </LinearLayout>
+
             </LinearLayout>
 
             <!-- Bottom-right (PUT THIS LAST so ScrollView measures the full height) -->
@@ -313,6 +430,41 @@
                     android:text="$7"
                     android:textColor="#2c1810"
                     android:textStyle="bold" />
+
+                <!-- Quantity controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="5dp">
+
+                    <Button
+                        android:id="@+id/btnMinusB"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="-"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvQuantityB"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/btnPlusB"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="+" />
+                </LinearLayout>
+
             </LinearLayout>
 
 
@@ -361,6 +513,41 @@
                     android:text="$17"
                     android:textColor="#2c1810"
                     android:textStyle="bold" />
+
+                <!-- Quantity controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="5dp">
+
+                    <Button
+                        android:id="@+id/btnMinusD"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="-"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvQuantityD"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/btnPlusD"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="+" />
+                </LinearLayout>
+
             </LinearLayout>
 
 
@@ -407,9 +594,77 @@
                     android:text="$15 "
                     android:textColor="#2c1810"
                     android:textStyle="bold" />
+
+                <!-- Quantity controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="5dp">
+
+                    <Button
+                        android:id="@+id/btnMinusE"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="-"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvQuantityE"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/btnPlusE"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:backgroundTint="@color/black"
+                        android:text="+" />
+                </LinearLayout>
+
             </LinearLayout>
 
 
         </LinearLayout>
     </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomCartBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#eba66a"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvCartInfo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="0 items in cart"
+            android:textColor="#fff"
+            android:textStyle="bold"
+            android:paddingStart="16dp" />
+
+        <Button
+            android:id="@+id/btnCheckout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#2c1810"
+            android:text="Checkout"
+            android:textColor="#fff" />
+    </LinearLayout>
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>
