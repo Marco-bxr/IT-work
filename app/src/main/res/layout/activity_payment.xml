@@ -5,18 +5,32 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/s"
-    tools:context=".MainActivity">
+    android:background="@drawable/d"
+    tools:context=".Payment">
 
     <TextView
         android:id="@+id/textView3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="170dp"
+        android:layout_marginTop="100dp"
         android:fontFamily="sans-serif"
-        android:text="SUCCESSFULL!!!"
-        android:textColor="#F0EFEF"
+        android:text="SUCCESSFUL!!!"
+        android:textColor="#2dac4a"
         android:textSize="34sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ✅ Total Amount Display -->
+    <TextView
+        android:id="@+id/tvPaymentTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:text="Total Amount: $0"
+        android:textColor="#2dac4a"
+        android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -26,10 +40,10 @@
         android:id="@+id/btnSignup"
         android:layout_width="190dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="559dp"
+        android:layout_marginTop="459dp"
         android:backgroundTint="#F0EFEF"
         android:text="ORDER"
-        android:textColor="#C05318"
+        android:textColor="#2dac4a"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -39,13 +53,12 @@
         android:id="@+id/textView2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="700dp"
+        android:layout_marginTop="550dp"
         android:text="THANK YOU"
-        android:textColor="#FBF9F9"
+        android:textColor="#2dac4a"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
