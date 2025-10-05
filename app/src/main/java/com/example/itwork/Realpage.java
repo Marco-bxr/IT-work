@@ -6,19 +6,13 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import java.util.ArrayList;
 
 public class Realpage extends AppCompatActivity {
 
     // Quantities
-    private int qtyA = 0; // Vanilla
-    private int qtyB = 0; // Chocolate
-    private int qtyC = 0; // Strawberry
-    private int qtyD = 0; // Banana
-    private int qtyE = 0; // Ember
+    private int qtyA = 0, qtyB = 0, qtyC = 0, qtyD = 0, qtyE = 0;
 
     // Views
     private TextView tvQuantityA, tvQuantityB, tvQuantityC, tvQuantityD, tvQuantityE;
@@ -123,7 +117,7 @@ public class Realpage extends AppCompatActivity {
             updateCartBar();
         });
 
-        // Checkout button logic
+        // ✅ Checkout button logic
         btnCheckout.setOnClickListener(v -> {
             ArrayList<CartItem> cartItems = new ArrayList<>();
 
@@ -133,7 +127,8 @@ public class Realpage extends AppCompatActivity {
             if (qtyD > 0) cartItems.add(new CartItem("Banana Cake", qtyD, 14));
             if (qtyE > 0) cartItems.add(new CartItem("Ember Cake", qtyE, 17));
 
-            Intent intent = new Intent(Realpage.this, cart.class);
+            // ✅ Pass items to Cart.java
+            Intent intent = new Intent(Realpage.this, Cart.class);
             intent.putExtra("cart_items", cartItems);
             startActivity(intent);
         });
@@ -141,7 +136,6 @@ public class Realpage extends AppCompatActivity {
 
     private void updateCartBar() {
         int totalQty = qtyA + qtyB + qtyC + qtyD + qtyE;
-
         if (totalQty > 0) {
             bottomCartBar.setVisibility(View.VISIBLE);
             tvCartInfo.setText(totalQty + " items in cart");

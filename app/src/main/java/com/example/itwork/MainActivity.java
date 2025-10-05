@@ -18,7 +18,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         btnLogin = findViewById(R.id.button);  // LOG IN buttondrtgr
-        btnSignup = findViewById(R.id.button1); // SIGN UP button
+        btnSignup = findViewById(R.id.btnOrder); // SIGN UP button
 
         btnLogin.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, Loginpage.class);

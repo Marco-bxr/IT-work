@@ -19,9 +19,8 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                // 🔹 Make sure this matches your XML file name
                 .inflate(R.layout.activity_item_cart, parent, false);
-        return new ViewHolder(view);
+        return new ViewHolder(view); 
     }
 
     @Override
@@ -30,7 +29,6 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
         holder.tvProductName.setText(item.getName());
         holder.tvProductQty.setText("x" + item.getQty());
 
-        // 🔹 Show total price per item (unitPrice * qty)
         double totalPrice = item.getPrice() * item.getQty();
         holder.tvProductPrice.setText("$" + totalPrice);
     }
@@ -38,6 +36,15 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
     @Override
     public int getItemCount() {
         return cartItems.size();
+    }
+
+    // 🔹 calculate total price
+    public double getCartTotal() {
+        double total = 0;
+        for (CartItem item : cartItems) {
+            total += item.getPrice() * item.getQty();
+        }
+        return total;
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
